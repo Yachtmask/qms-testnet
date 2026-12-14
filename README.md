@@ -23,5 +23,27 @@ docker compose up -d
 | `casimir_flags.txt` (only when present) | extra casimir flags every node must pass |
 | `el_genesis_block_hash.txt` | block 0: `eth_getBlockByNumber 0x0` on your node must return it |
 
-The network may be restarted from a new genesis. When that happens this repo gets a new
-commit naming the new block 0: replace `metadata/`, wipe both datadirs, and restart.
+## Version
+
+This bundle recommends Casimir v0.2.1 (`bb36afd9e7`) and reth v2.11.0-qms.1 (`868b200a11`). Every change to what
+it recommends is a [release](https://github.com/qmsfinance/qms-testnet/releases), which says what changed
+and whether upgrading is required or recommended. To be notified, watch this repository
+with *Custom > Releases*.
+
+## Upgrading
+
+Check out the release's tag, then compare block 0 of your running node with the bundle's:
+
+```
+git fetch --tags && git checkout <release tag>
+curl -s localhost:8545 -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_getBlockByNumber","params":["0x0",false]}' | jq -r .result.hash
+cat metadata/el_genesis_block_hash.txt
+```
+
+- No `0x` hash from `curl` (empty or `null`): your node is not answering. Delete
+  nothing, and fix that first.
+- Same hash: `docker compose up -d --force-recreate`. Both datadirs are kept.
+- Two different hashes: the network was restarted from a new genesis since your node
+  started, and its data belongs to the old chain. `docker compose down -v` deletes both
+  datadirs, then `docker compose up -d`.

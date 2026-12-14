@@ -31,7 +31,7 @@ services:
       # Pending transactions per sender; reth's default (16) refuses bursts from one sender.
       - --txpool.max-account-slots=1024
   casimir:
-    image: ghcr.io/qmsfinance/qms-testnet/casimir-node:1a47ac0ec1
+    image: ghcr.io/qmsfinance/qms-testnet/casimir-node:bb36afd9e7
     platform: linux/amd64
     restart: unless-stopped
     depends_on: [reth]
