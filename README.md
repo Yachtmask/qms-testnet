@@ -25,10 +25,9 @@ docker compose up -d
 
 ## Version
 
-This bundle recommends Casimir v0.2.1 (`bb36afd9e7`) and reth v2.11.0-qms.1 (`868b200a11`). Every change to what
-it recommends is a [release](https://github.com/qmsfinance/qms-testnet/releases), which says what changed
-and whether upgrading is required or recommended. To be notified, watch this repository
-with *Custom > Releases*.
+Run the [latest release](https://github.com/qmsfinance/qms-testnet/releases/latest): it names the Casimir
+and reth versions, what changed and whether upgrading is required or recommended. Earlier
+ones are under [Releases](https://github.com/qmsfinance/qms-testnet/releases).
 
 ## Upgrading
 
