@@ -7,9 +7,13 @@ of Lighthouse. This repository is published automatically with each network rele
 its contents are regenerated each time.
 
 ```
-openssl rand -hex 32 > jwt.hex    # shared by the two clients, never by two nodes
+openssl rand -hex 32 > jwt.hex
 docker compose up -d
 ```
+
+`jwt.hex` is a per-node Engine API secret shared by the two clients on this node. Keep it
+private: do not commit, publish, or reuse it on another node. The repository's `.gitignore`
+excludes this file.
 
 `compose.yaml` runs the client builds the network runs, from `ghcr.io/qmsfinance/qms-testnet/`.
 
